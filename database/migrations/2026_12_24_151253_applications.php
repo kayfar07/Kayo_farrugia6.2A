@@ -13,14 +13,13 @@ return new class extends Migration
     {
         Schema::create('applications', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('job_listing_id')->constrained()->onDelete('cascade');
-            $table->string('applicant_name');
-            $table->string('applicant_email');
-            $table->string('applicant_phone');
-            $table->text('CV');
-            $table->string('status')->default('submitted');
+            $table->foreignId('job_listing_id')->constrained()->cascadeOnDelete();
+            $table->date('applied_date');
+            $table->string('status')->default('Applied');
+            $table->text('notes')->nullable();
             $table->timestamps();
         });
+
     }
 
     /**

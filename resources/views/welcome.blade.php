@@ -2,8 +2,8 @@
     <title>SSS Laravel</title>
 
     <div>
-        <li><a href="{{ route('contacts.index') }}">All Contacts</a></li>
-        <li><a href="{{ route('contacts.create') }}">Add Contact</a></li>
-        <li><a href="{{ route('contacts.show', 1) }}">Show a Contact</a></li>
+        <li><a href="{{ route('companies.index') }}">Companies</a></li>
+        <li><a href="{{ route('application.index') }}"> Applications </a></li>
+        <li><a href="{{ route('jobListings.index', 1) }}">job Listings</a></li>
     </div>
 </html>

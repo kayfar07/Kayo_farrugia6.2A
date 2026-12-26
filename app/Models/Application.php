@@ -9,7 +9,7 @@ class Application extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['job_listing_id','applicant_name','applicant_email','applicant_phone','CV','status'];
+    protected $fillable = ['job_listing_id','applied_date','notes','status'];
 
     public function jobListing()
     {
