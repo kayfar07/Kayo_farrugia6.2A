@@ -16,7 +16,7 @@ use App\Http\Controllers\jobListController;
 |
 */
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('jobListings.index');
 });
 //app
 Route::get('/application', [ApplicationContorller::class, 'index'])->name('application.index');

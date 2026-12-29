@@ -11,7 +11,11 @@ class JobListController extends Controller
 {
     // Return the job listings index view
     function index() {
-        $jobListings = JobListing::all();
+        $query = JobListing::with('company', 'category');
+        if (request()->filled('search')) {
+            $query->where('title', 'like', '%' . request('search') . '%');
+        }
+        $jobListings = $query->get();
         return view('jobListings.index', compact('jobListings'));
     }
 
@@ -19,7 +23,7 @@ class JobListController extends Controller
     function create() {
         $jobListing = new JobListing();
         $companies = Company::orderBy('name')->pluck('name', 'id')->prepend('Select a company', '');
-        $categories = Category::orderBy('name')->pluck('name', 'id')->prepend('Select a category', '');
+        $categories = Category::orderBy('Type')->pluck('Type', 'id')->prepend('Select a category', '');
         return view('jobListings.create', compact('jobListing', 'companies', 'categories'));
     }
 
@@ -46,7 +50,7 @@ class JobListController extends Controller
     function edit($id) {
         $jobListing = JobListing::find($id);
         $companies = Company::orderBy('name')->pluck('name', 'id')->prepend('Select a company', '');
-        $categories = Category::orderBy('name')->pluck('name', 'id')->prepend('Select a category', '');
+        $categories = Category::orderBy('Type')->pluck('Type', 'id')->prepend('Select a category', '');
         return view('jobListings.edit', compact('jobListing', 'companies', 'categories'));
     }
 
@@ -72,7 +76,7 @@ class JobListController extends Controller
     function destroy($id) {
         $jobListing = JobListing::find($id);
         $jobListing->delete();
-        return back()->with('message', 'Job listing has been deleted successfully!');
+        return redirect()->route('jobListings.index')->with('message', 'Job listing has been deleted successfully!');
     }
 }
 
