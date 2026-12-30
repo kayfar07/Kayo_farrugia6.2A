@@ -24,9 +24,13 @@ class CompanyController extends Controller
     function store(Request $request) {
         $request->validate([
             'name'=>'required|max:255',
+            'description'=>'required|max:1000',
+            'address'=>'nullable|max:255',
+            'city'=>'nullable|max:255',
+            'country'=>'nullable|max:255',
             'email'=>'required|email|max:255',
-            'website'=>'nullable|url|max:255',
-            'description'=>'required|max:1000'
+            'phone'=>'nullable|max:255',
+            'website'=>'nullable|url|max:255'
         ]);
         // dd($request->all());
         Company::create($request->all());
@@ -40,10 +44,14 @@ class CompanyController extends Controller
 
     function update($id, Request $request) {
         $request->validate([
-            'name'=>'required|max:255',
+         'name'=>'required|max:255',
+            'description'=>'required|max:1000',
+            'address'=>'nullable|max:255',
+            'city'=>'nullable|max:255',
+            'country'=>'nullable|max:255',
             'email'=>'required|email|max:255',
-            'website'=>'nullable|url|max:255',
-            'description'=>'required|max:1000'
+            'phone'=>'nullable|max:255',
+            'website'=>'nullable|url|max:255'
         ]);
 
         $company = Company::find($id);
@@ -54,6 +62,6 @@ class CompanyController extends Controller
     function destroy($id) {
         $company = Company::find($id);
         $company->delete();
-        return back()->with('message', 'Company has been deleted successfully!');
+        return redirect()->route('companies.index')->with('message', 'Company has been deleted successfully!');
     }
 }

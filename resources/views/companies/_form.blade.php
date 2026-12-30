@@ -1,14 +1,10 @@
 <div class="row">
     <div class="col-md-12">
     <div class="form-group row">
-        <label for="company_id" class="col-md-3 col-form-label">company Name</label>
+        <label for="name" class="col-md-3 col-form-label">company Name</label>
         <div class="col-md-9">
-        <select name="company_id" id="company_id" class="form-control @error('company_id') is-invalid @enderror">
-            @foreach ($companies as $id => $name)
-                <option value="{{ $id }}" @selected(old('company_id', $jobListing->company_id) == $id)>{{ $name }}</option>
-            @endforeach
-        </select>
-        @error('company_id')
+        <input type="text" name="name" id="name" value="{{ old('name', $company->name) }}" class="form-control @error('name') is-invalid @enderror">   
+        @error('name')
             <div class="invalid-feedback">
                 {{ $message }}
             </div>
@@ -17,38 +13,10 @@
     </div>
 
     <div class="form-group row">
-        <label for="category_id" class="col-md-3 col-form-label">Category</label>
-        <div class="col-md-9">
-        <select name="category_id" id="category_id" class="form-control @error('category_id') is-invalid @enderror">
-            @foreach ($categories as $id => $Type)
-                <option value="{{ $id }}" @selected(old('category_id', $jobListing->category_id) == $id)>{{ $Type }}</option>
-            @endforeach
-        </select>
-        @error('category_id')
-            <div class="invalid-feedback">
-                {{ $message }}
-            </div>
-        @enderror 
-        </div>
-    </div>
-
-    <div class="form-group row">
-        <label for="title" class="col-md-3 col-form-label">Title</label>
-        <div class="col-md-9">
-        <input type="text" name="title" id="title" value="{{ old('title', $jobListing->title) }}" class="form-control @error('title') is-invalid @enderror">
-        @error('title')
-            <div class="invalid-feedback">
-                {{ $message }}
-            </div>
-        @enderror
-        </div>
-    </div>
-
-    <div class="form-group row">
-        <label for="name" class="col-md-3 col-form-label">Description</label>
+        <label for="description" class="col-md-3 col-form-label">Description</label>
         <div class="col-md-9">
         <textarea name="description" id="description" rows="3" class="form-control @error('description') is-invalid @enderror">
-            {{ old('description', $jobListing->description) }}
+            {{ old('description', $company->description) }}
         </textarea>
         @error('description')
             <div class="invalid-feedback">
@@ -57,51 +25,75 @@
         @enderror
         </div>
     </div>
+
     <div class="form-group row">
-        <label for="location" class="col-md-3 col-form-label">Location</label>
+        <label for="address" class="col-md-3 col-form-label">Address</label>
         <div class="col-md-9">
-        <input type="text" name="location" id="location" value="{{ old('location', $jobListing->location) }}" class="form-control @error('location') is-invalid @enderror">
-        @error('location')
+        <input type="text" name="address" id="address" value="{{ old('address', $company->address) }}" class="form-control">
+        @error('address')
             <div class="invalid-feedback">
                 {{ $message }}
             </div>
-        @enderror
-        </div>
-    </div>
-        <div class="form-group row">
-        <label for="employment_type" class="col-md-3 col-form-label">Employment Type</label>
-        <div class="col-md-9">
-        <input type="text" name="employment_type" id="employment_type" value="{{ old('employment_type', $jobListing->employment_type) }}" class="form-control @error('employment_type') is-invalid @enderror">
-        @error('employment_type')
-            <div class="invalid-feedback">
-                {{ $message }}
-            </div>
-        @enderror
-        </div>
-    </div>
-    <div class="form-group row">
-        <label for="closing_date" class="col-md-3 col-form-label">Closing Date</label>
-        <div class="col-md-9">
-        <input type="date" name="closing_date" id="closing_date" value="{{ old('closing_date', $jobListing->closing_date) }}" class="form-control @error('closing_date') is-invalid @enderror">
-        @error('closing_date')
-            <div class="invalid-feedback">
-                {{ $message }}
-            </div>
-        @enderror
+        @enderror     
         </div>
     </div>
 
+
     <div class="form-group row">
-        <label for="is_remote" class="col-md-3 col-form-label">Remote Job</label>
-        <div class="col-md-9 pt-2">
-        <input type="checkbox" name="is_remote" id="is_remote" value="1" @checked(old('is_remote', $jobListing->is_remote))>
+        <label for="city" class="col-md-3 col-form-label">Location</label>
+        <div class="col-md-9">
+        <input type="text" name="city" id="city" value="{{ old('city', $company->city) }}" class="form-control">
+        </div>
+    </div>
+        <div class="form-group row">
+        <label for="country" class="col-md-3 col-form-label">Country</label>
+        <div class="col-md-9">
+        <input type="text" name="country" id="country" value="{{ old('country', $company->country) }}" class="form-control ">
+        @error('country')
+            <div class="invalid-feedback">
+                {{ $message }}
+            </div>
+        @enderror
+    </div>
+    </div>
+    <div class="form-group row">
+        <label for="email" class="col-md-3 col-form-label">Email</label>
+        <div class="col-md-9">
+        <input type="text" name="email" id="email" value="{{ old('email', $company->email) }}" class="form-control @error('email') is-invalid @enderror">
+        @error('email')
+            <div class="invalid-feedback">
+                {{ $message }}
+            </div>
+        @enderror
+        </div>
+    </div>
+    <div class="form-group row">
+        <label for="phone" class="col-md-3 col-form-label">Phone</label>
+        <div class="col-md-9">
+        <input type="tel" name="phone" id="phone" value="{{ old('phone', $company->phone) }}" class="form-control ">
+           @error('phone')
+            <div class="invalid-feedback">
+                {{ $message }}
+            </div>
+        @enderror
+        </div>
+    </div>
+    <div class="form-group row">
+        <label for="website" class="col-md-3 col-form-label">Website</label>
+        <div class="col-md-9">
+        <input type="text" name="website" id="website" value="{{ old('website', $company->website) }}" class="form-control ">
+        @error('website')
+            <div class="invalid-feedback">
+                {{ $message }}
+            </div>
+        @enderror
         </div>
     </div>
     <hr>
     <div class="form-group row mb-0">
         <div class="col-md-9 offset-md-3">
             <button type="submit" class="btn btn-primary">Save</button>
-            <a href="{{ route('jobListings.index') }}" class="btn btn-outline-secondary">Cancel</a>
+            <a href="{{ route('companies.index') }}" class="btn btn-outline-secondary">Cancel</a>
         </div>
     </div>
     </div>
