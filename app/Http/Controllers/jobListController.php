@@ -76,7 +76,7 @@ class JobListController extends Controller
     function destroy($id) {
         $jobListing = JobListing::find($id);
         $jobListing->delete();
-        return back()->route('jobListings.index')->with('message', 'Job listing has been deleted successfully!');
+        return redirect()->route('jobListings.index')->with('message', 'Job listing has been deleted successfully!');
     }
 }
 
