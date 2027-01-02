@@ -23,6 +23,16 @@
         @enderror
         </div>
     </div>
+    <div class="form-group row">
+        <label for="email" class="col-md-3 col-form-label">Notes</label>
+        <div class="col-md-9">
+        <input type="text" name="Notes" id="Notes" value="{{ old('Notes', $Application->Notes) }}" class="form-control  @error('Notes') is-invalid @enderror">
+        @error('Notes')
+            <div class="invalid-feedback">
+                {{ $message }}
+            </div>
+        @enderror
+        </div>
     <hr>
     <div class="form-group row mb-0">
         <div class="col-md-9 offset-md-3">
