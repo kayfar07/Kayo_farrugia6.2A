@@ -10,7 +10,7 @@
                 <strong>Edit Application</strong>
               </div>           
               <div class="card-body">
-                <form action="{{ route('applications.update', $application->id) }}" method="POST">
+                <form action="{{ route('application.update', $application->id) }}" method="POST">
                   @method('PUT')
                   @csrf
                   @include('application._form')

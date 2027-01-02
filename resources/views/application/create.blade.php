@@ -10,7 +10,7 @@
                 <strong>Add New Application</strong>
               </div>           
               <div class="card-body">
-                <form action="{{ route('applications.store') }}" method="POST">
+                <form action="{{ route('application.store') }}" method="POST">
                   @csrf
                   @include('application._form')
                 </form>

@@ -15,7 +15,7 @@ class ApplicationContorller extends Controller
 
     function create() {
         $application = new Application();
-        $jobListings = JobListing::orderBy('title')->pluck('title', 'id')->prepend('Select a job', '');
+        $jobListings = JobListing::orderBy('title')->get();
         return view('application.create', compact('application', 'jobListings'));
     }
 
@@ -38,7 +38,7 @@ class ApplicationContorller extends Controller
 
     function edit($id) {
         $application = Application::find($id);
-        $jobListings = JobListing::orderBy('title')->pluck('title', 'id')->prepend('Select a job', '');
+        $jobListings = JobListing::orderBy('title')->get();
         return view('application.edit', compact('application', 'jobListings'));
     }
 
